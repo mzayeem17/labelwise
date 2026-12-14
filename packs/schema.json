@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Labelwise sender pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["region", "rules"],
+  "properties": {
+    "region": { "type": "string", "pattern": "^[a-z]{2,6}$" },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "match", "category"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "description": "Brand name, for people reading the pack" },
+          "match": {
+            "type": "string",
+            "description": "A sender domain (subdomains included) or one exact address",
+            "pattern": "^([a-z0-9._%+-]+@)?([a-z0-9-]+\\.)+[a-z]{2,}$"
+          },
+          "category": { "type": "string", "pattern": "^[a-z]+(\\.[a-z]+)?$" },
+          "subject": {
+            "type": "array",
+            "description": "Apply only when the subject contains one of these words (case-insensitive)",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 2 }
+          }
+        }
+      }
+    }
+  }
+}
